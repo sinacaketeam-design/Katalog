@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Sinacake - Katalog Kue Spesial</title>
+  <!-- Google Fonts: Fredoka & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-coral: #FF6B6B;
+      --bg-coral-dark: #f25555;
+      --white: #FFFFFF;
+      --red-cta: #FF0000;
+      --text-dark: #333333;
+      --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-coral);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .brand-logo {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 1px;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .search-wrapper {
+      flex: 1;
+      max-width: 480px;
+      position: relative;
+    }
+
+    .search-wrapper input {
+      width: 100%;
+      height: 40px;
+      border-radius: 999px;
+      border: none;
+      padding: 0 18px 0 42px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text-dark);
+      background: var(--white);
+      box-shadow: 0 3px 6px rgba(0,0,0,0.12);
+      outline: none;
+    }
+
+    .search-wrapper svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      stroke: #777;
+      pointer-events: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--white);
+    }
+
+    .cart-btn {
+      position: relative;
+      background: none;
+      border: none;
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 4px;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      right: -6px;
+      background: var(--red-cta);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    .category-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      position: relative;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px 10px;
+      border-radius: 12px;
+      transition: background 0.15s;
+    }
+
+    .category-select-wrap:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .category-label-group {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+      text-align: left;
+    }
+
+    .category-label-group span.sub {
+      font-size: 11px;
+      opacity: 0.92;
+      font-weight: 600;
+    }
+
+    .category-label-group span.main {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    #categorySelect {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ================= STATUS BAR / INFO ================= */
+    .status-bar {
+      max-width: 1200px;
+      margin: 14px auto 0;
+      padding: 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--bg-coral);
+    }
+
+    /* ================= PRODUCT GRID (GAMBAR 1) ================= */
+    .catalog-container {
+      max-width: 1100px;
+      margin: 14px auto 90px;
+      padding: 0 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      background-color: transparent;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .product-img-box {
+      background-color: #f8f8f8;
+      aspect-ratio: 3 / 4.1;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-info {
+      background-color: var(--bg-coral);
+      margin-top: 8px;
+      padding: 9px 12px 11px;
+      color: var(--white);
+      border-radius: 14px;
+      box-shadow: 0 3px 8px rgba(255, 107, 107, 0.22);
+    }
+
+    .product-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .product-keywords {
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.95;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .loader-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--bg-coral);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    /* ================= PREVIEW MODAL (GAMBAR 2) ================= */
+    .preview-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg-coral);
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+    }
+
+    .preview-overlay.active {
+      display: flex;
+    }
+
+    .preview-body {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 44px 10px;
+      overflow: hidden;
+    }
+
+    .preview-card-white {
+      background: var(--white);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 520px;
+      height: 100%;
+      max-height: 68vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      position: relative;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .zoom-viewport {
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .zoom-viewport img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transform-origin: center center;
+      transition: transform 0.08s ease-out;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .zoom-hint {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: rgba(255, 107, 107, 0.14);
+      color: var(--bg-coral);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    /* ================= CLEAN FULLSCREEN SCREENSHOT VIEW ================= */
+    .clean-fullscreen-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: #ffffff;
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+
+    .clean-fullscreen-overlay.active {
+      display: flex;
+    }
+
+    .clean-fullscreen-overlay img {
+      width: 100vw;
+      height: 100vh;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .preview-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+    }
+
+    .btn-download-img {
+      background-color: #fff0f0;
+      color: var(--bg-coral);
+      border: 2px solid var(--bg-coral);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-download-img:hover {
+      background-color: var(--bg-coral);
+      color: var(--white);
+    }
+
+    .btn-download-img:active {
+      transform: scale(0.96);
+    }
+
+    .btn-order-now {
+      background-color: var(--red-cta);
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(255, 0, 0, 0.25);
+      transition: transform 0.15s;
+    }
+
+    .btn-order-now:active {
+      transform: scale(0.96);
+    }
+
+    /* Panah Kiri & Kanan Preview */
+    .nav-arrow {
+      position: absolute;
+      top: 46%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--white);
+      border: none;
+      color: var(--bg-coral);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      z-index: 10;
+    }
+
+    .nav-arrow.prev { left: 10px; }
+    .nav-arrow.next { right: 10px; }
+
+    /* Footer Preview (Nama Kue, Keranjang, Tombol Back/Close) */
+    .preview-footer {
+      width: 100%;
+      max-width: 520px;
+      margin: 12px auto 16px;
+      padding: 0 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--white);
+    }
+
+    .preview-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.2;
+      flex: 1;
+    }
+
+    .preview-footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .btn-preview-cart {
+      background: none;
+      border: none;
+      color: var(--white);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .btn-preview-back {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--bg-coral);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* ================= FLOATING WHATSAPP DRAGGABLE ================= */
+    #waFloating {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background-color: var(--bg-coral);
+      border: 3px solid var(--white);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      z-index: 150;
+      touch-action: none;
+      user-select: none;
+    }
+
+    #waFloating:active {
+      cursor: grabbing;
+    }
+
+    /* ================= GENERIC MODAL (ORDER, CART, WA BRANCH) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--bg-coral);
+      font-size: 20px;
+    }
+
+    .modal-close {
+      background: #f3f3f3;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: 700;
+      cursor: pointer;
+      color: #555;
+    }
+
+    .screenshot-notice {
+      background: #FFF3CD;
+      border-left: 4px solid #FFA000;
+      color: #664D03;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #444;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid #eee;
+      border-radius: 12px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--bg-coral);
+    }
+
+    .btn-submit-wa {
+      width: 100%;
+      background: #25D366;
+      color: var(--white);
+      border: none;
+      border-radius: 999px;
+      padding: 13px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Daftar Cabang WA Langsung */
+    .branch-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .branch-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 2px solid #ffe0e0;
+      border-radius: 14px;
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .branch-item:hover {
+      background: #fff5f5;
+      border-color: var(--bg-coral);
+      transform: translateY(-1px);
+    }
+
+    .branch-name-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text-dark);
+    }
+
+    .branch-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #25D366;
+      flex-shrink: 0;
+    }
+
+    .branch-item span.num {
+      font-size: 12px;
+      color: var(--bg-coral);
+      background: #fff0f0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    /* Item Keranjang */
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cart-item img {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      font-size: 13px;
+    }
+
+    .cart-item-remove {
+      background: #ffecec;
+      color: var(--red-cta);
+      border: none;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Toast Notifikasi */
+    .toast {
+      position: fixed;
+      bottom: 95px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #333;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 400;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 10px 12px;
+        gap: 8px;
+        position: sticky;
+      }
+      .brand-logo {
+        font-size: 21px;
+        transition: opacity 0.2s ease;
+      }
+      .search-wrapper {
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+        margin-left: auto;
+        transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+      .search-wrapper input {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        color: transparent;
+        cursor: pointer;
+        transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+      }
+      .search-wrapper input::placeholder {
+        color: transparent;
+      }
+      .search-wrapper svg {
+        left: 10px;
+        stroke: var(--bg-coral);
+      }
+      /* Saat pencarian aktif/diketik di HP: memanjang penuh agar teks terlihat jelas */
+      header.search-expanded .brand-logo,
+      header.search-expanded .header-actions {
+        display: none;
+      }
+      header.search-expanded .search-wrapper {
+        flex: 1 1 100%;
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+      }
+      header.search-expanded .search-wrapper input {
+        width: 100%;
+        padding: 0 16px 0 40px;
+        color: var(--text-dark);
+        cursor: text;
+      }
+      header.search-expanded .search-wrapper input::placeholder {
+        color: #999;
+      }
+      .header-actions {
+        gap: 10px;
+      }
+      .catalog-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px;
+        padding: 0 12px;
+      }
+      .product-card {
+        min-width: 0;
+      }
+      .product-img-box {
+        aspect-ratio: 3 / 4.2;
+        border-radius: 12px;
+      }
+      .product-info {
+        margin-top: 6px;
+        padding: 8px 10px 10px;
+        border-radius: 12px;
+      }
+      .product-title {
+        font-size: 13px;
+      }
+      .product-keywords {
+        font-size: 11px;
+      }
+      .preview-body {
+        padding: 12px 34px 8px;
+      }
+      .preview-footer {
+        padding: 0 34px;
+      }
+      .nav-arrow {
+        width: 32px;
+        height: 32px;
+      }
+      .nav-arrow.prev { left: 6px; }
+      .nav-arrow.next { right: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a href="#" class="brand-logo" id="logoHome">Sinacake</a>
+
+    <div class="search-wrapper">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Cari kue atau #keyword..." autocomplete="off" />
+    </div>
+
+    <div class="header-actions">
+      <button class="cart-btn" id="openCartBtn" aria-label="Keranjang">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+        </svg>
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+
+      <div class="category-select-wrap" title="Pilih Kategori">
+        <div class="category-label-group">
+          <span class="sub">Sort by</span>
+          <span class="main">
+            Kategori
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M7 10l5 5 5-5z"/>
+            </svg>
+          </span>
+        </div>
+        <select id="categorySelect" aria-label="Pilih Kategori"></select>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span id="viewInfoText">Kategori: Kids</span>
+    <span id="productCountText">Memuat...</span>
+  </div>
+
+  <!-- PRODUCT GRID (GAMBAR 1) -->
+  <main class="catalog-container" id="catalogGrid">
+    <div class="loader-box">Mohon tunggu sekitar 1–5 menit untuk memuat katalog...</div>
+  </main>
+
+  <!-- PREVIEW PRODUCT OVERLAY (GAMBAR 2) -->
+  <div class="preview-overlay" id="previewOverlay">
+    <header style="box-shadow:none;">
+      <a href="#" class="brand-logo" id="previewLogoHome">Sinacake</a>
+      <div class="search-wrapper">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="previewSearchInput" placeholder="Cari kue atau #keyword..." />
+      </div>
+      <div class="header-actions">
+        <button class="cart-btn" id="previewHeaderCartBtn">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+          </svg>
+          <span class="cart-badge" id="previewCartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="preview-body" id="previewSwipeArea">
+      <button class="nav-arrow prev" id="prevSlideBtn" aria-label="Sebelumnya">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="preview-card-white">
+        <div class="zoom-viewport" id="zoomViewport">
+          <span class="zoom-hint">Klik foto untuk Full Layar • Cubit/Scroll Zoom</span>
+          <img id="previewImage" src="" alt="Preview Kue" />
+        </div>
+        <div class="preview-card-bottom">
+          <button type="button" class="btn-download-img" id="previewDownloadBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download
+          </button>
+          <button class="btn-order-now" id="previewOrderBtn">ORDER NOW</button>
+        </div>
+      </div>
+
+      <button class="nav-arrow next" id="nextSlideBtn" aria-label="Berikutnya">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <div class="preview-footer">
+      <div class="preview-title" id="previewTitle">Nama Produk</div>
+      <div class="preview-footer-actions">
+        <button class="btn-preview-cart" id="addToCartFromPreview" title="Tambah ke Keranjang">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1.003 1.003 0 0 0 20 4H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+          </svg>
+        </button>
+        <button class="btn-preview-back" id="closePreviewBtn" title="Kembali">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN CLEAN IMAGE VIEW (TANPA BORDER / TOMBOL UNTUK SCREENSHOT) -->
+  <div class="clean-fullscreen-overlay" id="cleanFullscreenOverlay" title="Klik di mana saja untuk kembali">
+    <img id="cleanFullscreenImage" src="" alt="Full Preview Kue" />
+  </div>
+
+  <!-- FLOATING WHATSAPP DRAGGABLE -->
+  <div id="waFloating" title="Chat Cabang Sinacake">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="#FFFFFF">
+      <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.477 1.332 4.992L2 22l5.176-1.357a9.927 9.927 0 0 0 4.855 1.266h.004c5.515 0 9.969-4.454 9.969-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.248c-.246.693-1.434 1.326-1.988 1.408-.512.076-1.16.109-1.871-.117-.432-.137-.986-.32-1.695-.627-2.98-1.287-4.926-4.289-5.074-4.486-.148-.197-1.211-1.611-1.211-3.074 0-1.463.766-2.182 1.039-2.479.273-.297.596-.371.795-.371.199 0 .398.002.572.01.184.009.43-.07.672.512.246.594.838 2.043.912 2.191.074.148.123.321.025.518-.099.197-.148.321-.296.494-.148.173-.312.386-.445.518-.148.148-.303.309-.13.606.173.297.768 1.267 1.649 2.052 1.133 1.01 2.088 1.323 2.385 1.471.297.148.47.124.643-.074.173-.198.742-.865.94-1.162.198-.297.396-.247.668-.148.273.099 1.732.817 2.029.965.297.148.494.222.568.346.074.124.074.717-.172 1.41z"/>
+    </svg>
+  </div>
+
+  <!-- MODAL 1: PILIH CABANG WA LANGSUNG (DARI FLOATING ICON) -->
+  <div class="modal-backdrop" id="waDirectModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Hubungi Cabang Sinacake</h3>
+        <button class="modal-close" onclick="closeModal('waDirectModal')">✕</button>
+      </div>
+      <p style="font-size:13px; margin-bottom:12px; color:#555; font-weight:600;">
+        Pilih cabang terdekat untuk langsung terhubung ke WhatsApp admin kami:
+      </p>
+      <div class="branch-list" id="directBranchList"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: FORM ORDER LANGSUNG (DARI TOMBOL ORDER NOW DI PREVIEW) -->
+  <div class="modal-backdrop" id="singleOrderModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Form Pemesanan Kue</h3>
+        <button class="modal-close" onclick="closeModal('singleOrderModal')">✕</button>
+      </div>
+      <div class="screenshot-notice">
+        ⚠️ INFO ORDER: Pastikan Anda sudah <strong>men-Download gambar produk</strong> yang dipilih untuk dilampirkan di WhatsApp cabang tujuan!
+      </div>
+      <form id="singleOrderForm">
+        <div class="form-group">
+          <label>Produk Dipilih</label>
+          <input type="text" id="orderProductName" readonly style="background:#f9f9f9;" />
+        </div>
+        <div class="form-group">
+          <label>Pilih Cabang Tujuan *</label>
+          <select id="orderBranch" required></select>
+        </div>
+        <div class="form-group">
+          <label>Nama Pemesan *</label>
+          <input type="text" id="orderCustomerName" placeholder="Masukkan nama Anda" required />
+        </div>
+        <div class="form-group">
+          <label>Untuk Tanggal Berapa *</label>
+          <input type="date" id="orderDate" required />
+        </div>
+        <div class="form-group">
+          <label>Ukuran Cake *</label>
+          <select id="orderSize" required>
+            <option value="Ukuran 12">Ukuran 12</option>
+            <option value="Ukuran 15">Ukuran 15</option>
+            <option value="Ukuran 18">Ukuran 18</option>
+            <option value="Ukuran 20">Ukuran 20</option>
+            <option value="Custom">Custom</option>
+          </select>
+        </div>
+        <div class="form-group" id="orderCustomSizeGroup" style="display:none;">
+          <label>Detail Ukuran Custom *</label>
+          <input type="text" id="orderCustomSizeInput" placeholder="Contoh: Diameter 24cm / Kotak 22x22 / 2 Tingkat" />
+        </div>
+        <div class="form-group">
+          <label>Keterangan / Ucapan di Kue</label>
+          <textarea id="orderNotes" rows="2" placeholder="Contoh: Tulisan Happy Birthday Rafi ke-5, warna biru..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit-wa">Kirim Order ke WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: KERANJANG BELANJA -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Keranjang Pilihan Kue</h3>
+        <button class="modal-close" onclick="closeModal('cartModal')">✕</button>
+      </div>
+      <div class="screenshot-notice">
+        ⚠️ INFO ORDER: Pastikan Anda sudah <strong>men-Download gambar produk</strong> yang dipilih untuk dilampirkan di WhatsApp cabang tujuan!
+      </div>
+      <div id="cartItemsContainer" style="margin-bottom:14px;"></div>
+      <form id="cartOrderForm">
+        <div class="form-group">
+          <label>Pilih Cabang Tujuan *</label>
+          <select id="cartBranch" required></select>
+        </div>
+        <div class="form-group">
+          <label>Nama Pemesan *</label>
+          <input type="text" id="cartCustomerName" placeholder="Masukkan nama Anda" required />
+        </div>
+        <div class="form-group">
+          <label>Untuk Tanggal Berapa *</label>
+          <input type="date" id="cartDate" required />
+        </div>
+        <div class="form-group">
+          <label>Ukuran Cake *</label>
+          <select id="cartSize" required>
+            <option value="Ukuran 12">Ukuran 12</option>
+            <option value="Ukuran 15">Ukuran 15</option>
+            <option value="Ukuran 18">Ukuran 18</option>
+            <option value="Ukuran 20">Ukuran 20</option>
+            <option value="Custom">Custom</option>
+          </select>
+        </div>
+        <div class="form-group" id="cartCustomSizeGroup" style="display:none;">
+          <label>Detail Ukuran Custom *</label>
+          <input type="text" id="cartCustomSizeInput" placeholder="Contoh: Diameter 24cm / Kotak 22x22 / 2 Tingkat" />
+        </div>
+        <div class="form-group">
+          <label>Keterangan</label>
+          <textarea id="cartNotes" rows="2" placeholder="Catatan tambahan pesanan..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit-wa">Order via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg">Ditambahkan ke keranjang!</div>
+
+  <script>
+    // URL Web App Google Apps Script Sinacake
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzUFCa4x-YzcewKcS0ROpJAbPfscD_3IXZEWeWJwYLTku5cpoun9bBntGtqNsRxdJkg/exec';
+
+    // Daftar Cabang & Nomor WhatsApp Resmi Sinacake
+    const BRANCHES = [
+      { name: 'Krendang', phone: '62811870139', display: '+62 811-870-139' },
+      { name: 'Jembatan besi', phone: '628176886777', display: '+62 817-6886-777' },
+      { name: 'Jelambar', phone: '62819858385', display: '+62 819-858-385' },
+      { name: 'Tanah Pasir', phone: '6281905128424', display: '+62 819-0512-8424' },
+      { name: 'Pademangan', phone: '6281905128446', display: '+62 819-0512-8446' },
+      { name: 'Bekasi', phone: '6281196991117', display: '+62 811-9699-1117' }
+    ];
+
+    let catalogData = {};
+    let allProducts = [];
+    let currentList = [];
+    let currentCategory = 'Kids';
+    let currentPreviewIndex = 0;
+    let cart = JSON.parse(localStorage.getItem('sinacake_cart') || '[]');
+
+    function initBranches() {
+      const directList = document.getElementById('directBranchList');
+      const orderSelect = document.getElementById('orderBranch');
+      const cartSelect = document.getElementById('cartBranch');
+
+      BRANCHES.forEach(b => {
+        const a = document.createElement('a');
+        a.className = 'branch-item';
+        a.href = `https://wa.me/${b.phone}?text=${encodeURIComponent('Halo Sinacake Cabang ' + b.name + ', saya ingin bertanya mengenai pemesanan cake.')}`;
+        a.target = '_blank';
+        a.innerHTML = `
+          <span class="branch-name-wrap"><span class="branch-dot"></span>Cabang ${b.name}</span>
+          <span class="num">${b.display}</span>
+        `;
+        directList.appendChild(a);
+
+        orderSelect.add(new Option(`${b.name} (${b.display})`, b.phone));
+        cartSelect.add(new Option(`${b.name} (${b.display})`, b.phone));
+      });
+    }
+
+    async function fetchCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      
+      // 1. Tampilkan cache lokal secara instan jika sudah pernah dimuat sebelumnya
+      const localCached = localStorage.getItem('sinacake_catalog_cache');
+      if (localCached) {
+        try {
+          catalogData = JSON.parse(localCached);
+          allProducts = Object.values(catalogData).flat();
+          populateCategories();
+          selectInitialCategory();
+        } catch (e) {}
+      }
+
+      // 2. Sinkronisasi data live terbaru dari Google Drive di latar belakang
+      try {
+        const res = await fetch(APPS_SCRIPT_URL);
+        const json = await res.json();
+        if (json.status !== 'success') throw new Error(json.message);
+
+        catalogData = json.categories || {};
+        allProducts = Object.values(catalogData).flat();
+        localStorage.setItem('sinacake_catalog_cache', JSON.stringify(catalogData));
+
+        populateCategories();
+        if (!document.getElementById('searchInput').value.trim()) {
+          selectInitialCategory();
+        }
+      } catch (err) {
+        if (!localCached) {
+          grid.innerHTML = `<div class="loader-box">Gagal memuat katalog dari Google Drive. Pastikan izin folder Drive & Apps Script sudah publik.<br><small>${err.message}</small></div>`;
+        }
+      }
+    }
+
+    function populateCategories() {
+      const select = document.getElementById('categorySelect');
+      select.innerHTML = '';
+      Object.keys(catalogData).forEach(cat => {
+        select.add(new Option(cat, cat));
+      });
+    }
+
+    function selectInitialCategory() {
+      const cats = Object.keys(catalogData);
+      const kidsKey = cats.find(c => c.toLowerCase() === 'kids') || cats[0] || 'Kids';
+      setCategory(kidsKey);
+    }
+
+    function setCategory(catName) {
+      currentCategory = catName;
+      document.getElementById('categorySelect').value = catName;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('previewSearchInput').value = '';
+      currentList = catalogData[catName] || [];
+      renderGrid(currentList, `Kategori: ${catName}`);
+    }
+
+    function renderGrid(items, labelText) {
+      const grid = document.getElementById('catalogGrid');
+      document.getElementById('viewInfoText').textContent = labelText;
+      document.getElementById('productCountText').textContent = `${items.length} Produk`;
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="loader-box">Tidak ada produk ditemukan.</div>`;
+        return;
+      }
+
+      grid.innerHTML = '';
+      items.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="product-img-box">
+            <img src="${item.thumbUrl}" alt="${item.name}" loading="lazy" />
+          </div>
+          <div class="product-info">
+            <div class="product-title">${item.name}</div>
+            <div class="product-keywords">${item.keywords || '#' + item.category.toLowerCase()}</div>
+          </div>
+        `;
+        card.addEventListener('click', () => openPreview(index));
+        grid.appendChild(card);
+      });
+    }
+
+    function handleSearch(query) {
+      const q = query.trim().toLowerCase();
+      document.getElementById('searchInput').value = query;
+      document.getElementById('previewSearchInput').value = query;
+
+      if (!q) {
+        setCategory(currentCategory);
+        return;
+      }
+
+      closePreview();
+
+      currentList = allProducts.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.keywords.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q)
+      );
+      renderGrid(currentList, `Pencarian: "${query}" (Semua Kategori)`);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', e => handleSearch(e.target.value));
+    document.getElementById('previewSearchInput').addEventListener('input', e => handleSearch(e.target.value));
+
+    // Ekspansi kolom pencarian pada tampilan HP saat diklik/fokus
+    const mainHeader = document.getElementById('mainHeader') || document.querySelector('header');
+    const mainSearchInput = document.getElementById('searchInput');
+    const previewHeader = document.querySelector('#previewOverlay header');
+    const previewSearchInput = document.getElementById('previewSearchInput');
+
+    mainSearchInput.addEventListener('focus', () => {
+      mainHeader.classList.add('search-expanded');
+    });
+    mainSearchInput.addEventListener('blur', () => {
+      if (!mainSearchInput.value.trim()) {
+        mainHeader.classList.remove('search-expanded');
+      }
+    });
+
+    previewSearchInput.addEventListener('focus', () => {
+      previewHeader.classList.add('search-expanded');
+    });
+    previewSearchInput.addEventListener('blur', () => {
+      if (!previewSearchInput.value.trim()) {
+        previewHeader.classList.remove('search-expanded');
+      }
+    });
+
+    document.getElementById('categorySelect').addEventListener('change', e => {
+      setCategory(e.target.value);
+    });
+
+    function goHome(e) {
+      e.preventDefault();
+      closePreview();
+      mainHeader.classList.remove('search-expanded');
+      previewHeader.classList.remove('search-expanded');
+      selectInitialCategory();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.getElementById('logoHome').addEventListener('click', goHome);
+    document.getElementById('previewLogoHome').addEventListener('click', goHome);
+
+    // ================= PREVIEW PRODUK & ZOOM TANPA TOMBOL =================
+    let scale = 1, panX = 0, panY = 0;
+    const previewImg = document.getElementById('previewImage');
+    const zoomViewport = document.getElementById('zoomViewport');
+
+    function resetZoom() {
+      scale = 1;
+      panX = 0;
+      panY = 0;
+      applyTransform();
+    }
+
+    function applyTransform() {
+      previewImg.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+    }
+
+    function openPreview(index) {
+      currentPreviewIndex = index;
+      updatePreviewContent();
+      document.getElementById('previewOverlay').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePreview() {
+      document.getElementById('previewOverlay').classList.remove('active');
+      document.getElementById('cleanFullscreenOverlay').classList.remove('active');
+      document.body.style.overflow = '';
+      resetZoom();
+    }
+
+    function updatePreviewContent() {
+      resetZoom();
+      const item = currentList[currentPreviewIndex];
+      if (!item) return;
+      previewImg.src = item.fullUrl;
+      document.getElementById('cleanFullscreenImage').src = item.fullUrl;
+      document.getElementById('previewTitle').textContent = item.name;
+    }
+
+    // Download Gambar Produk Langsung dari Preview
+    async function downloadCurrentProductImage() {
+      const item = currentList[currentPreviewIndex];
+      if (!item) return;
+      const safeName = (item.name || 'sinacake-produk').replace(/[^a-zA-Z0-9-_ ]/g, '').trim() || 'sinacake';
+      showToast('Mengunduh gambar produk...');
+      try {
+        const response = await fetch(item.fullUrl);
+        if (!response.ok) throw new Error('Fetch failed');
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = `${safeName}.jpg`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+        showToast('Gambar berhasil di-download!');
+      } catch (err) {
+        // Fallback ke link unduhan Google Drive langsung jika CORS dibatasi browser
+        const fallbackUrl = `https://drive.google.com/uc?export=download&id=${item.id}`;
+        const link = document.createElement('a');
+        link.href = fallbackUrl;
+        link.target = '_blank';
+        link.download = `${safeName}.jpg`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+    }
+
+    document.getElementById('previewDownloadBtn').addEventListener('click', downloadCurrentProductImage);
+
+    // Klik foto di preview -> Tampilkan Fullscreen Bersih tanpa border/tombol (siap screenshot)
+    const cleanFullscreenOverlay = document.getElementById('cleanFullscreenOverlay');
+    let pointerDownPos = { x: 0, y: 0 };
+
+    zoomViewport.addEventListener('pointerdown', e => {
+      pointerDownPos = { x: e.clientX, y: e.clientY };
+    });
+
+    zoomViewport.addEventListener('pointerup', e => {
+      const movedDist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+      if (movedDist < 8 && scale === 1) {
+        cleanFullscreenOverlay.classList.add('active');
+      }
+    });
+
+    cleanFullscreenOverlay.addEventListener('click', () => {
+      cleanFullscreenOverlay.classList.remove('active');
+    });
+
+    function nextSlide() {
+      if (!currentList.length) return;
+      currentPreviewIndex = (currentPreviewIndex + 1) % currentList.length;
+      updatePreviewContent();
+    }
+
+    function prevSlide() {
+      if (!currentList.length) return;
+      currentPreviewIndex = (currentPreviewIndex - 1 + currentList.length) % currentList.length;
+      updatePreviewContent();
+    }
+
+    document.getElementById('nextSlideBtn').addEventListener('click', nextSlide);
+    document.getElementById('prevSlideBtn').addEventListener('click', prevSlide);
+    document.getElementById('closePreviewBtn').addEventListener('click', closePreview);
+
+    document.addEventListener('keydown', e => {
+      if (cleanFullscreenOverlay.classList.contains('active')) {
+        if (e.key === 'Escape') cleanFullscreenOverlay.classList.remove('active');
+        return;
+      }
+      if (!document.getElementById('previewOverlay').classList.contains('active')) return;
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === 'Escape') closePreview();
+    });
+
+    let initialPinchDist = 0;
+    let initialScale = 1;
+    let isDraggingImg = false;
+    let startX = 0, startY = 0;
+    let swipeStartX = 0;
+    let lastTapTime = 0;
+
+    zoomViewport.addEventListener('wheel', e => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.25 : -0.25;
+      scale = Math.min(Math.max(1, scale + delta), 4);
+      if (scale === 1) { panX = 0; panY = 0; }
+      applyTransform();
+    }, { passive: false });
+
+    zoomViewport.addEventListener('dblclick', () => {
+      scale = scale > 1 ? 1 : 2.2;
+      if (scale === 1) { panX = 0; panY = 0; }
+      applyTransform();
+    });
+
+    zoomViewport.addEventListener('mousedown', e => {
+      if (scale > 1) {
+        isDraggingImg = true;
+        startX = e.clientX - panX;
+        startY = e.clientY - panY;
+      } else {
+        swipeStartX = e.clientX;
+      }
+    });
+
+    window.addEventListener('mousemove', e => {
+      if (!isDraggingImg) return;
+      panX = e.clientX - startX;
+      panY = e.clientY - startY;
+      applyTransform();
+    });
+
+    window.addEventListener('mouseup', e => {
+      if (isDraggingImg) {
+        isDraggingImg = false;
+      } else if (swipeStartX && scale === 1) {
+        const diff = e.clientX - swipeStartX;
+        if (diff > 60) prevSlide();
+        else if (diff < -60) nextSlide();
+      }
+      swipeStartX = 0;
+    });
+
+    zoomViewport.addEventListener('touchstart', e => {
+      if (e.touches.length === 2) {
+        initialPinchDist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        initialScale = scale;
+      } else if (e.touches.length === 1) {
+        const now = Date.now();
+        if (now - lastTapTime < 280) {
+          scale = scale > 1 ? 1 : 2.2;
+          if (scale === 1) { panX = 0; panY = 0; }
+          applyTransform();
+        }
+        lastTapTime = now;
+
+        if (scale > 1) {
+          isDraggingImg = true;
+          startX = e.touches[0].clientX - panX;
+          startY = e.touches[0].clientY - panY;
+        } else {
+          swipeStartX = e.touches[0].clientX;
+        }
+      }
+    }, { passive: true });
+
+    zoomViewport.addEventListener('touchmove', e => {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        const dist = Math.hypot(
+          e.touches[0].clientX - e.touches[1].clientX,
+          e.touches[0].clientY - e.touches[1].clientY
+        );
+        scale = Math.min(Math.max(1, initialScale * (dist / initialPinchDist)), 4);
+        if (scale === 1) { panX = 0; panY = 0; }
+        applyTransform();
+      } else if (e.touches.length === 1 && isDraggingImg && scale > 1) {
+        e.preventDefault();
+        panX = e.touches[0].clientX - startX;
+        panY = e.touches[0].clientY - startY;
+        applyTransform();
+      }
+    }, { passive: false });
+
+    zoomViewport.addEventListener('touchend', e => {
+      if (isDraggingImg) {
+        isDraggingImg = false;
+      } else if (swipeStartX && scale === 1 && e.changedTouches.length === 1) {
+        const diff = e.changedTouches[0].clientX - swipeStartX;
+        if (diff > 55) prevSlide();
+        else if (diff < -55) nextSlide();
+      }
+      swipeStartX = 0;
+    });
+
+    // ================= ORDER NOW DARI PREVIEW =================
+    const orderSizeSelect = document.getElementById('orderSize');
+    const orderCustomSizeGroup = document.getElementById('orderCustomSizeGroup');
+    const orderCustomSizeInput = document.getElementById('orderCustomSizeInput');
+
+    orderSizeSelect.addEventListener('change', () => {
+      const isCustom = orderSizeSelect.value === 'Custom';
+      orderCustomSizeGroup.style.display = isCustom ? 'block' : 'none';
+      orderCustomSizeInput.required = isCustom;
+      if (!isCustom) orderCustomSizeInput.value = '';
+    });
+
+    const cartSizeSelect = document.getElementById('cartSize');
+    const cartCustomSizeGroup = document.getElementById('cartCustomSizeGroup');
+    const cartCustomSizeInput = document.getElementById('cartCustomSizeInput');
+
+    cartSizeSelect.addEventListener('change', () => {
+      const isCustom = cartSizeSelect.value === 'Custom';
+      cartCustomSizeGroup.style.display = isCustom ? 'block' : 'none';
+      cartCustomSizeInput.required = isCustom;
+      if (!isCustom) cartCustomSizeInput.value = '';
+    });
+
+    document.getElementById('previewOrderBtn').addEventListener('click', () => {
+      const item = currentList[currentPreviewIndex];
+      if (!item) return;
+      document.getElementById('orderProductName').value = `${item.name} (${item.category})`;
+      openModal('singleOrderModal');
+    });
+
+    document.getElementById('singleOrderForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const phone = document.getElementById('orderBranch').value;
+      const branchText = document.getElementById('orderBranch').selectedOptions[0].text;
+      const prod = document.getElementById('orderProductName').value;
+      const name = document.getElementById('orderCustomerName').value;
+      const date = document.getElementById('orderDate').value;
+      const rawSize = orderSizeSelect.value;
+      const size = rawSize === 'Custom'
+        ? `Custom (${orderCustomSizeInput.value.trim()})`
+        : rawSize;
+      const notes = document.getElementById('orderNotes').value || '-';
+
+      const msg = `Halo Sinacake (${branchText}), saya ingin memesan kue:\n\n` +
+                  `🎂 *Produk:* ${prod}\n` +
+                  `👤 *Nama:* ${name}\n` +
+                  `📅 *Untuk Tanggal:* ${date}\n` +
+                  `📏 *Ukuran Cake:* ${size}\n` +
+                  `📝 *Keterangan:* ${notes}\n\n` +
+                  `_(Saya lampirkan gambar kuenya yang sudah di-download di bawah ini)_`;
+
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+
+    // ================= KERANJANG BELANJA =================
+    function updateCartBadges() {
+      document.getElementById('cartCount').textContent = cart.length;
+      document.getElementById('previewCartCount').textContent = cart.length;
+      localStorage.setItem('sinacake_cart', JSON.stringify(cart));
+    }
+
+    function showToast(text) {
+      const t = document.getElementById('toastMsg');
+      t.textContent = text;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    document.getElementById('addToCartFromPreview').addEventListener('click', () => {
+      const item = currentList[currentPreviewIndex];
+      if (!item) return;
+      cart.push(item);
+      updateCartBadges();
+      showToast(`"${item.name}" masuk keranjang!`);
+    });
+
+    function renderCartModal() {
+      const container = document.getElementById('cartItemsContainer');
+      if (!cart.length) {
+        container.innerHTML = `<p style="text-align:center; color:#888; font-size:13px; padding:12px 0;">Keranjang masih kosong. Pilih kue dari katalog terlebih dahulu.</p>`;
+        return;
+      }
+      container.innerHTML = '';
+      cart.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <img src="${item.thumbUrl}" alt="${item.name}" />
+          <div class="cart-item-info">
+            <div style="font-weight:700;">${item.name}</div>
+            <div style="color:#FF6B6B; font-size:11px;">${item.category} • ${item.keywords}</div>
+          </div>
+          <button type="button" class="cart-item-remove" onclick="removeCartItem(${idx})">Hapus</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    window.removeCartItem = function(idx) {
+      cart.splice(idx, 1);
+      updateCartBadges();
+      renderCartModal();
+    };
+
+    document.getElementById('openCartBtn').addEventListener('click', () => {
+      renderCartModal();
+      openModal('cartModal');
+    });
+    document.getElementById('previewHeaderCartBtn').addEventListener('click', () => {
+      renderCartModal();
+      openModal('cartModal');
+    });
+
+    document.getElementById('cartOrderForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!cart.length) {
+        showToast('Keranjang Anda masih kosong!');
+        return;
+      }
+      const phone = document.getElementById('cartBranch').value;
+      const branchText = document.getElementById('cartBranch').selectedOptions[0].text;
+      const name = document.getElementById('cartCustomerName').value;
+      const date = document.getElementById('cartDate').value;
+      const rawSize = cartSizeSelect.value;
+      const size = rawSize === 'Custom'
+        ? `Custom (${cartCustomSizeInput.value.trim()})`
+        : rawSize;
+      const notes = document.getElementById('cartNotes').value || '-';
+
+      const itemList = cart.map((c, i) => `${i + 1}. ${c.name} (${c.category})`).join('\n');
+      const msg = `Halo Sinacake (${branchText}), saya ingin memesan daftar kue berikut:\n\n` +
+                  `${itemList}\n\n` +
+                  `👤 *Nama:* ${name}\n` +
+                  `📅 *Untuk Tanggal:* ${date}\n` +
+                  `📏 *Ukuran Cake:* ${size}\n` +
+                  `📝 *Keterangan:* ${notes}\n\n` +
+                  `_(Saya lampirkan gambar kue yang sudah di-download di bawah ini)_`;
+
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+
+    // ================= FLOATING WHATSAPP DRAGGABLE =================
+    const waBtn = document.getElementById('waFloating');
+    let isDraggingWa = false, waMoved = false, waOffsetX = 0, waOffsetY = 0;
+
+    function startDragWa(clientX, clientY) {
+      isDraggingWa = true;
+      waMoved = false;
+      const rect = waBtn.getBoundingClientRect();
+      waOffsetX = clientX - rect.left;
+      waOffsetY = clientY - rect.top;
+    }
+
+    function moveDragWa(clientX, clientY) {
+      if (!isDraggingWa) return;
+      waMoved = true;
+      let newX = clientX - waOffsetX;
+      let newY = clientY - waOffsetY;
+      newX = Math.max(8, Math.min(window.innerWidth - waBtn.offsetWidth - 8, newX));
+      newY = Math.max(8, Math.min(window.innerHeight - waBtn.offsetHeight - 8, newY));
+      waBtn.style.left = newX + 'px';
+      waBtn.style.top = newY + 'px';
+      waBtn.style.right = 'auto';
+      waBtn.style.bottom = 'auto';
+    }
+
+    waBtn.addEventListener('mousedown', e => startDragWa(e.clientX, e.clientY));
+    window.addEventListener('mousemove', e => moveDragWa(e.clientX, e.clientY));
+    window.addEventListener('mouseup', () => { isDraggingWa = false; });
+
+    waBtn.addEventListener('touchstart', e => {
+      const t = e.touches[0];
+      startDragWa(t.clientX, t.clientY);
+    }, { passive: true });
+    window.addEventListener('touchmove', e => {
+      if (!isDraggingWa) return;
+      const t = e.touches[0];
+      moveDragWa(t.clientX, t.clientY);
+    }, { passive: true });
+    window.addEventListener('touchend', () => { isDraggingWa = false; });
+
+    waBtn.addEventListener('click', () => {
+      if (!waMoved) openModal('waDirectModal');
+    });
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('active');
+    }
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.remove('active');
+    };
+
+    window.onload = function () {
+      initBranches();
+      updateCartBadges();
+      fetchCatalog();
+    };
+  </script>
+</body>
+</html>
