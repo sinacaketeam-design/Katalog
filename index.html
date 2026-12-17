@@ -69,7 +69,6 @@
       position: relative;
     }
 
-    const ORDER_API_URL = "https://script.google.com/macros/s/AKfycbx_EflafVy6MmbuMeqDcZ7WEKGjKenm90dRY-zLKfPifk3ymKnp4r1yzkaUChE3nbse/exec";
     .search-wrapper input {
       width: 100%;
       height: 40px;
@@ -1118,6 +1117,16 @@
     let currentPreviewIndex = 0;
     let selectedOrderItem = null;
     let cart = JSON.parse(localStorage.getItem('sinacake_cart') || '[]');
+    let renderLimit = 24;
+    const RENDER_STEP = 24;
+
+    // Helper: Ambil URL gambar cepat dari thumbUrl / fullUrl / id Drive
+    function getThumbUrl(item) {
+      return item.thumbUrl || item.url || (item.id ? `https://lh3.googleusercontent.com/d/${item.id}=w450` : '');
+    }
+    function getFullUrl(item) {
+      return item.fullUrl || item.url || (item.id ? `https://lh3.googleusercontent.com/d/${item.id}=w1200` : '');
+    }
 
     // Kirim rekap pesanan ke Google Sheets (terpisah dari katalog)
     async function sendOrderToSheet(payload) {
@@ -1280,7 +1289,7 @@
       const grid = document.getElementById('catalogGrid');
       let hasRendered = false;
 
-      // 1. Cache lokal browser (instan untuk pengunjung berulang)
+      // 1. Cache lokal browser (paling instan untuk pengunjung berulang)
       const cachedLocal = localStorage.getItem('sinacake_catalog_cache');
       if (cachedLocal) {
         try {
@@ -1295,45 +1304,44 @@
         } catch (e) {}
       }
 
-      // 2. File statis catalog.json dari GitHub jika tersedia (instan untuk pengunjung baru)
-      if (!hasRendered) {
-        try {
-          const staticRes = await fetch('./catalog.json', { cache: 'no-cache' });
-          if (staticRes.ok) {
-            const staticJson = await staticRes.json();
-            if (staticJson && staticJson.status === 'success' && staticJson.categories) {
-              catalogData = staticJson.categories;
-              allProducts = Object.values(catalogData).flat();
+      // 2. File statis ./katalog.json dari GitHub (super cepat < 0,5 detik untuk pengunjung baru)
+      try {
+        const staticRes = await fetch('./katalog.json', { cache: 'default' });
+        if (staticRes.ok) {
+          const staticJson = await staticRes.json();
+          const categories = staticJson.categories || staticJson;
+          if (categories && typeof categories === 'object' && Object.keys(categories).length > 0) {
+            catalogData = categories;
+            allProducts = Object.values(catalogData).flat();
+            try {
               localStorage.setItem('sinacake_catalog_cache', JSON.stringify(catalogData));
+            } catch (e) {}
+            if (!hasRendered) {
               renderCategoryPills();
               selectInitialCategory();
               hasRendered = true;
             }
           }
-        } catch (e) {}
-      }
-
-      // 3. Sinkronisasi data live dari Google Apps Script
-      try {
-        const res = await fetch(APPS_SCRIPT_URL);
-        const json = await res.json();
-        if (json.status !== 'success') throw new Error(json.message);
-
-        catalogData = json.categories || {};
-        allProducts = Object.values(catalogData).flat();
-        localStorage.setItem('sinacake_catalog_cache', JSON.stringify(catalogData));
-
-        renderCategoryPills();
-        if (!searchInput.value.trim()) {
-          if (catalogData[currentCategory]) {
-            setCategory(currentCategory);
-          } else {
-            selectInitialCategory();
-          }
         }
-      } catch (err) {
-        if (!hasRendered && !Object.keys(catalogData).length) {
-          grid.innerHTML = `<div class="loader-box">Gagal memuat katalog dari Google Drive.<br><small>${err.message}</small></div>`;
+      } catch (e) {}
+
+      // 3. Fallback darurat: Google Apps Script hanya jika cache lokal & katalog.json sama-sama tidak ada
+      if (!hasRendered) {
+        try {
+          const res = await fetch(APPS_SCRIPT_URL);
+          const json = await res.json();
+          if (json.status !== 'success') throw new Error(json.message);
+
+          catalogData = json.categories || {};
+          allProducts = Object.values(catalogData).flat();
+          try {
+            localStorage.setItem('sinacake_catalog_cache', JSON.stringify(catalogData));
+          } catch (e) {}
+
+          renderCategoryPills();
+          selectInitialCategory();
+        } catch (err) {
+          grid.innerHTML = `<div class="loader-box">Gagal memuat katalog.<br><small>${err.message}</small></div>`;
         }
       }
     }
@@ -1386,7 +1394,7 @@
       renderGrid(currentList, `Kategori: ${catName}`);
     }
 
-    function renderGrid(items, labelText) {
+    function renderGrid(items, labelText, append = false) {
       const grid = document.getElementById('catalogGrid');
       document.getElementById('viewInfoText').textContent = labelText;
       document.getElementById('productCountText').textContent = `${items.length} Produk`;
@@ -1396,22 +1404,65 @@
         return;
       }
 
-      grid.innerHTML = '';
-      items.forEach((item, index) => {
+      if (!append) {
+        renderLimit = RENDER_STEP;
+        grid.innerHTML = '';
+      }
+
+      // Hapus tombol "Muat Lebih Banyak" lama sebelum menambah kartu baru
+      const oldMoreBtn = document.getElementById('loadMoreBtnWrap');
+      if (oldMoreBtn) oldMoreBtn.remove();
+
+      const startIdx = append ? Math.max(0, renderLimit - RENDER_STEP) : 0;
+      const slice = items.slice(startIdx, renderLimit);
+      const fragment = document.createDocumentFragment();
+
+      slice.forEach((item, offset) => {
+        const index = startIdx + offset;
         const card = document.createElement('div');
         card.className = 'product-card';
         card.innerHTML = `
           <div class="product-img-box">
-            <img src="${item.thumbUrl}" alt="${item.name}" loading="lazy" />
+            <img src="${getThumbUrl(item)}" alt="${item.name}" loading="lazy" decoding="async" />
           </div>
           <div class="product-info">
             <div class="product-title">${item.name}</div>
-            <div class="product-keywords">${item.keywords || '#' + item.category.toLowerCase()}</div>
+            <div class="product-keywords">${item.keywords || '#' + (item.category || '').toLowerCase()}</div>
           </div>
         `;
         card.addEventListener('click', () => openPreview(index));
-        grid.appendChild(card);
+        fragment.appendChild(card);
       });
+
+      grid.appendChild(fragment);
+
+      // Jika masih ada sisa produk, tampilkan tombol "Muat Lebih Banyak"
+      if (items.length > renderLimit) {
+        const wrap = document.createElement('div');
+        wrap.id = 'loadMoreBtnWrap';
+        wrap.style.cssText = 'grid-column: 1 / -1; text-align: center; padding: 14px 0 6px;';
+        wrap.innerHTML = `
+          <button type="button" style="
+            background: var(--bg-coral);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 28px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.35);
+          ">
+            Tampilkan Lebih Banyak (${items.length - renderLimit} tersisa)
+          </button>
+        `;
+        wrap.querySelector('button').addEventListener('click', () => {
+          renderLimit += RENDER_STEP;
+          renderGrid(items, labelText, true);
+        });
+        grid.appendChild(wrap);
+      }
     }
 
     function handleSearch(query) {
@@ -1489,7 +1540,7 @@
       resetZoom();
       const item = currentList[currentPreviewIndex];
       if (!item) return;
-      previewImg.src = item.fullUrl;
+      previewImg.src = getFullUrl(item);
     }
 
     function nextSlide() {
@@ -1513,7 +1564,7 @@
       if (!item) return;
       showToast('Mengunduh gambar produk...');
       try {
-        const response = await fetch(item.fullUrl);
+        const response = await fetch(getFullUrl(item));
         const blob = await response.blob();
         const blobUrl = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -1705,7 +1756,7 @@
         const div = document.createElement('div');
         div.className = 'cart-item';
         div.innerHTML = `
-          <img src="${c.thumbUrl}" alt="${c.name}" />
+          <img src="${getThumbUrl(c)}" alt="${c.name}" />
           <div class="cart-item-info">
             <strong>${c.name}</strong><br>
             <span style="font-size:11px; color:#777;">${c.category}</span>
